@@ -1,0 +1,299 @@
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_all_node_names","arguments":{}},\n  {"agent":"Subgraph Agent","action":"cut_and_replace","arguments":{"subnet_in":["Conv_InC"],"subnet_out":["Add_CB"],"subgraph":"CustomOp"}}\n]'
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Subgraph Agent', 'action': 'cut_and_replace', 'arguments': {'subnet_in': ['Conv_InC'], 'subnet_out': ['Add_CB'], 'subgraph': 'CustomOp'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_all_node_names","arguments":{}},\n  {"agent":"Subgraph Agent","action":"cut_and_replace","arguments":{"subnet_in":["Conv_InC"],"subnet_out":["Add_CB"],"subgraph":"CustomOp"}}\n]'
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {\n    "agent": "Topology Agent",\n    "action": "get_nodeobjs_by_op_type",\n    "arguments": {"optype": "Conv"}\n  }\n]'
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_nodeobjs_by_op_type', 'arguments': {'optype': 'Conv'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes of type Conv = ['conv_node_1', 'conv_node_2', 'conv_node_3']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {{\n    "agent": "Topology Agent",\n    "action": "get_global_io_names",\n    "arguments": {}\n  }},\n  {{\n    "agent": "Topology Agent",\n    "action": "get_global_io_names",\n    "arguments": {}\n  }}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 2 column 4 (char 5)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: predecessors of add_node_1 = ['conv_node_1', 'conv_node_2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {\n    "agent": "Topology Agent",\n    "action": "get_nodeobjs_by_op_type",\n    "arguments": {"optype": "Convolution"}\n  }\n]'
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_nodeobjs_by_op_type', 'arguments': {'optype': 'Convolution'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes of type Convolution = []
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {\n    "agent": "Topology Agent",\n    "action": "get_nodeobjs_by_op_type",\n    "arguments": {"optype": "Add"}\n  }\n]'
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_nodeobjs_by_op_type', 'arguments': {'optype': 'Add'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes of type Add = ['add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {{\n    "agent": "Cleaning Agent",\n    "action": "validate_model",\n    "arguments": {}\n  }}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 2 column 4 (char 5)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: predecessors of add_node_1 = ['conv_node_1', 'conv_node_2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {{\n    "agent": "Cleaning Agent",\n    "action": "validate_model",\n    "arguments": {}\n  }}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 2 column 4 (char 5)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: predecessors of add_node_1 = ['conv_node_1', 'conv_node_2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {{\n    "agent": "Cleaning Agent",\n    "action": "validate_model",\n    "arguments": {}\n  }}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 2 column 4 (char 5)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: predecessors of add_node_1 = ['conv_node_1', 'conv_node_2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {{\n    "agent": "Cleaning Agent",\n    "action": "validate_model",\n    "arguments": {}\n  }}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 2 column 4 (char 5)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: predecessors of add_node_1 = ['conv_node_1', 'conv_node_2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {\n    "agent": "Cleaning Agent",\n    "action": "validate_model",\n    "arguments": {}\n  }\n]'
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'validate_model', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: validation passed.
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[{"agent":"Topology Agent","action":"get_all_node_names","arguments":{}},{"agent":"Topology Agent","action":"get_predecessor_nodeobjs","arguments":{"nodename":"Add_1"}}]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 1 column 73 (char 72)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv_node_1', 'conv_node_2', 'conv_node_3', 'add_node_1', 'add_node_2', 'add_node_3']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: predecessors of add_node_1 = ['conv_node_1', 'conv_node_2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["conv_out"]}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting ',' delimiter: line 3 column 1 (char 104)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_global_io_names","arguments":{}},\n  {"agent":"Topology Agent","action":"get_global_io_names","arguments":{}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 79)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_global_io_names","arguments":{}},\n  {"agent":"Topology Agent","action":"get_global_io_names","arguments":{}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 79)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'add_node_1'}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_global_io_names","arguments":{}},\n  {"agent":"Topology Agent","action":"get_global_io_names","arguments":{}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 79)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_global_io_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: inputs = ['input1']; outputs = ['output1', 'output2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {\n    "agent": "Subgraph Agent",\n    "action": "insert_subgraph",\n    "arguments": {\n      "insertion_tensors": ["output1"]\n    }\n  }\n]'
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Subgraph Agent', 'action': 'insert_subgraph', 'arguments': {'insertion_tensors': ['output1']}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+ERROR:[GraphSurgery]:Shape of inputs and outputs of subgraph and Shape of the inputs and out puts of graph not Matching!!!!subgraph_input1 connecting .... output1 please reconfiger json correctly
+WARNING:features.subgraph_agent:Subgraph Agent error: 
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["relu2_out","sigmoid1_out"],"subgraph_path":"subgraph.onnx"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting ',' delimiter: line 3 column 1 (char 152)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_global_io_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: inputs = ['input1']; outputs = ['output1', 'output2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["input1"],"subgraph_path":"insert_subgraph_at_input.onnx"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting ',' delimiter: line 3 column 1 (char 150)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_global_io_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: inputs = ['input1']; outputs = ['output1', 'output2']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["input1"],"subgraph_path":"insert_subgraph_at_input.onnx"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting ',' delimiter: line 3 column 1 (char 150)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["input1"],"subgraph_path":"insert_subgraph_at_input.onnx"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting ',' delimiter: line 3 column 1 (char 150)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["input1"],"subgraph_path":"insert_subgraph_at_input.onnx"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting ',' delimiter: line 3 column 1 (char 150)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["input1"],"subgraph_path":"insert_subgraph_at_input.onnx"}},\n  {"agent":"Topology Agent","action":"get_nodeobjs_by_op_type","arguments":{"optype":"Add"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 153)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Subgraph Agent","action":"insert_subgraph","arguments":{"insertion_tensors":["input1"],"subgraph_path":"insert_subgraph_at_input.onnx"}},\n  {"agent":"Topology Agent","action":"get_nodeobjs_by_op_type","arguments":{"optype":"Add"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 153)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:features.supervisor:Supervisor: direct insert plan generated from NL: {'subtasks': [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Subgraph Agent', 'action': 'insert_subgraph', 'arguments': {'insertion_tensors': 'input1', 'subgraph_path': 'insert_subgraph_at_input.onnx'}}]}
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_all_node_names","arguments":{}},\n  {"agent":"Topology Agent","action":"get_predecessor_nodeobjs","arguments":{"nodename":"Add_1"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 78)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_all_node_names","arguments":{}},\n  {"agent":"Topology Agent","action":"get_predecessor_nodeobjs","arguments":{"nodename":"conv_2"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 78)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+INFO:features.supervisor:Supervisor raw_text >>> '[\n  {"agent":"Topology Agent","action":"get_all_node_names","arguments":{}},\n  {"agent":"Topology Agent","action":"get_predecessor_nodeobjs","arguments":{"nodename":"conv2_node"}}\n]'
+ERROR:features.supervisor:Supervisor LLM or parsing failed, using fallback: Expecting property name enclosed in double quotes: line 3 column 3 (char 78)
+INFO:features.supervisor:Supervisor subtasks: [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}]
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: no tasks, ending.
+INFO:features.supervisor:Supervisor: direct topology plan from NL: {'subtasks': [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'the'}}]}
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.router:Router: no tasks, ending.
+INFO:features.supervisor:Supervisor: direct topology plan from NL: {'subtasks': [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'conv2_node'}}]}
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.router:Router: no tasks, ending.
+INFO:features.supervisor:Supervisor: direct insert plan from NL: {'subtasks': [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Subgraph Agent', 'action': 'insert_subgraph', 'arguments': {'insertion_tensors': 'input1', 'subgraph_path': 'insert_subgraph_at_input.onnx'}}]}
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.supervisor:Supervisor: direct topology plan from NL: {'subtasks': [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'the'}}]}
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.router:Router: no tasks, ending.
+INFO:features.supervisor:Supervisor: direct topology plan from NL: {'subtasks': [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_all_node_names', 'arguments': {}}, {'agent': 'Topology Agent', 'action': 'get_predecessor_nodeobjs', 'arguments': {'nodename': 'conv2_node'}}]}
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.topology_agent:Topology Agent: nodes = ['conv1_node', 'relu1_node', 'maxpool1_node', 'conv2_node', 'relu2_node', 'maxpool2_node', 'conv3_node', 'conv4_node', 'sigmoid1_node', 'maxpool3_node', 'conv5_node']
+INFO:features.router:Router: next_task.agent = 'Topology Agent'
+INFO:features.router:Router: no tasks, ending.
+INFO:features.supervisor:Supervisor: direct insert plan from NL: {'subtasks': [{'agent': 'Cleaning Agent', 'action': 'clean_graph', 'arguments': {}}, {'agent': 'Subgraph Agent', 'action': 'insert_subgraph', 'arguments': {'insertion_tensors': 'input1', 'subgraph_path': 'insert_subgraph_at_input.onnx'}}]}
+INFO:features.router:Router: next_task.agent = 'Cleaning Agent'
+INFO:features.cleaning_agent:Cleaning Agent: Graph cleaned and saved.
+INFO:features.router:Router: next_task.agent = 'Subgraph Agent'
+INFO:features.router:Router: no tasks, ending.
